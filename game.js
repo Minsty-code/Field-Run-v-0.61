@@ -74,9 +74,6 @@
         if (isCentred) {
             map.panTo([lat, lon],);
         }
-        if (lastPosition) {
-                map.setView(lastPosition, isRunning ? GAME_ZOOM : IDLE_ZOOM);
-        }
 
         
         // Si on est en train de tracer
