@@ -197,7 +197,7 @@
         if (coords.length < 1) return null;
         
         // Cas 1 : retour proche du point de départ
-        if (firstPoint && distance(firstPoint, currentPoint) < 3 && coords.length > 5) {
+        if (firstPoint && distance(firstPoint, currentPoint) < 5 && coords.length > 5) {
             closeZone(coords);
             return;
         }
@@ -273,3 +273,20 @@
         updateButtonsUI(false);
         coords = [];
     }
+
+
+
+function closeZone(points) {
+
+    console.log("ZONE FERMEE");
+    console.log(points);
+
+    stopTracking();
+
+    L.polygon(points, {
+        color: "#2800A8",
+        fillOpacity: 0.4,
+    }).addTo(map);
+
+    zones.push(points);
+}
